@@ -53,13 +53,13 @@ public class DragonTimers {
 	}
 
 	private static void onParticle(ClientboundLevelParticlesPacket packet) {
-		if (Functions.isOnHypixel() && Cache.inM7Phase5 && packet.getParticle().getType().equals(ParticleTypes.ENCHANT)) {
+		if (Functions.isOnHypixel() && Cache.inM7Phase5 && packet.particle().getType().equals(ParticleTypes.ENCHANT)) {
 			for (Dragons dragon : Dragons.VALUES) {
 				int xShrinkFactor = (dragon.pos1.getX() == 41) ? 11 : 0;
 				int zShrinkFactor = (dragon.pos1.getZ() == 112) ? 0 : 11;
 				AABB box = AABB.encapsulatingFullBlocks(dragon.pos1.offset(0, 14, 0), dragon.pos2).deflate(xShrinkFactor, 0, zShrinkFactor);
 
-				if (box.contains(packet.getX(), packet.getY(), packet.getZ())) {
+				if (box.contains(packet.x(), packet.y(), packet.z())) {
 					if (dragon.spawnTime <= 0) {
 						dragon.spawnTime = 5 * 20;
 						DragonNotifications.notifySpawn(dragon);

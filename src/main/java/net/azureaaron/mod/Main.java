@@ -1,6 +1,5 @@
 package net.azureaaron.mod;
 
-import org.lwjgl.glfw.GLFW;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -58,7 +57,7 @@ public class Main implements ClientModInitializer {
 	@Init
 	public static void registerKeybindings() {
 		//I used to cheat the translation key system but now I abide by it :)
-		Keybinds.zoomKeybind = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.aaron-mod.zoom", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_C, KEYBINDING_CATEGORY));
+		Keybinds.zoomKeybind = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.aaron-mod.zoom", InputConstants.Type.KEYBOARD, InputConstants.KEY_C, KEYBINDING_CATEGORY));
 	}
 
 	public static Identifier id(String path) {

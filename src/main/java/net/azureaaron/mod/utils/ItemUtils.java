@@ -19,7 +19,7 @@ import net.minecraft.world.item.component.CustomData;
 
 public class ItemUtils {
 	private static final Minecraft CLIENT = Minecraft.getInstance();
-	private static final Provider DEFAULT_LOOKUP = VanillaRegistries.createLookup();
+	private static final Provider DEFAULT_LOOKUP = VanillaRegistries.createWorldLookup();
 
 	/**
 	 * Decodes from the item format from the Hypixel API into a list of {@link CompoundTag}s.

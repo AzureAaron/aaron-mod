@@ -1,6 +1,6 @@
 package net.azureaaron.mod.mixins;
 
-import org.lwjgl.glfw.GLFW;
+import org.lwjgl.sdl.SDLMouse;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -40,13 +40,13 @@ public class MouseHandlerMixin implements MouseGuiPositioner {
 		this.guiY = this.ypos;
 	}
 
-	@Inject(method = "releaseMouse", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/platform/InputConstants;grabOrReleaseMouse(Lcom/mojang/blaze3d/platform/Window;IDD)V", shift = At.Shift.AFTER))
+	@Inject(method = "releaseMouse", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/platform/InputConstants;releaseMouse(Lcom/mojang/blaze3d/platform/Window;DD)V", shift = At.Shift.AFTER))
 	private void aaronMod$afterUnlock(CallbackInfo ci) {
 		if (AaronModConfigManager.get().refinements.input.dontResetCursorPosition && CLIENT.gui.screen() instanceof ContainerScreen) {
 			this.xpos = this.guiX;
 			this.ypos = this.guiY;
 
-			GLFW.glfwSetCursorPos(CLIENT.getWindow().handle(), this.xpos, this.ypos);
+			SDLMouse.SDL_WarpMouseInWindow(CLIENT.getWindow().handle(), (float) this.xpos, (float) this.ypos);
 		}
 	}
 

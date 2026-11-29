@@ -1,5 +1,3 @@
-#version 330
-
 const vec3 CHROMA_TEXT_COLOUR = vec3(170.0, 85.0, 0.0) / 255.0;
 
 layout(std140) uniform Chroma {

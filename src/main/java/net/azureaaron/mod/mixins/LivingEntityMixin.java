@@ -3,7 +3,6 @@ package net.azureaaron.mod.mixins;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 
@@ -21,7 +20,7 @@ public abstract class LivingEntityMixin extends Entity {
 		super(type, world);
 	}
 
-	@ModifyExpressionValue(method = "getCurrentSwingDuration",
+	@ModifyExpressionValue(method = "getModifiedSwingDuration",
 			at = { @At(value = "INVOKE", target = "Lnet/minecraft/world/effect/MobEffectUtil;hasDigSpeed(Lnet/minecraft/world/entity/LivingEntity;)Z"),
 					@At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;hasEffect(Lnet/minecraft/core/Holder;)Z") },
 			require = 2
@@ -30,7 +29,7 @@ public abstract class LivingEntityMixin extends Entity {
 		return shouldEnableSwingModifications() && AaronModConfigManager.get().itemModel.ignoreMiningEffects ? false : original;
 	}
 
-	@ModifyVariable(method = "getCurrentSwingDuration", at = @At("LOAD"), ordinal = 0)
+	@ModifyExpressionValue(method = "getModifiedSwingDuration", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/component/SwingAnimation;duration()I"))
 	private int aaronMod$modifySwingDuration(int original) {
 		return shouldEnableSwingModifications() ? AaronModConfigManager.get().itemModel.swingDuration : original;
 	}

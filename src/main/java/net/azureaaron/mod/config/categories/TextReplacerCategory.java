@@ -1,5 +1,7 @@
 package net.azureaaron.mod.config.categories;
 
+import java.net.URI;
+
 import net.azureaaron.dandelion.api.ButtonOption;
 import net.azureaaron.dandelion.api.ConfigCategory;
 import net.azureaaron.dandelion.api.Option;
@@ -43,7 +45,7 @@ public class TextReplacerCategory {
 						.name(Component.literal("Text Component Generator Website"))
 						.description(Component.literal("Click to open a link to the website!"))
 						.prompt(Component.literal("\u29C9"))
-						.action(screen -> ConfirmLinkScreen.confirmLinkNow(screen, "https://minecraft.tools/en/json_text.php"))
+						.action(screen -> ConfirmLinkScreen.confirmLinkNow(screen, URI.create("https://minecraft.tools/en/json_text.php")))
 						.build())
 
 				.build();

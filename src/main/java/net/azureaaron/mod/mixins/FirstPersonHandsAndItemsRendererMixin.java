@@ -7,7 +7,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.ref.LocalFloatRef;
 import com.llamalad7.mixinextras.sugar.ref.LocalIntRef;
@@ -18,13 +17,13 @@ import net.azureaaron.mod.config.AaronModConfigManager;
 import net.azureaaron.mod.config.configs.ItemModelConfig.AbstractHand;
 import net.azureaaron.mod.screens.itemmodel.CustomizeItemModelScreen;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.ItemInHandRenderer;
+import net.minecraft.client.renderer.FirstPersonHandsAndItemsRenderer;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 
-@Mixin(ItemInHandRenderer.class)
-public class ItemInHandRendererMixin {
+@Mixin(FirstPersonHandsAndItemsRenderer.class)
+public class FirstPersonHandsAndItemsRendererMixin {
 	@Shadow
 	@Final
 	private Minecraft minecraft;
@@ -40,7 +39,7 @@ public class ItemInHandRendererMixin {
 		}
 	}
 
-	@Inject(method = "submitArmWithItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/ItemInHandRenderer;renderItem(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemDisplayContext;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;I)V"))
+	@Inject(method = "submitArmWithItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/item/ItemStackRenderState;submit(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;III)V"))
 	private void aaronMod$transformHandheldItem(CallbackInfo ci, @Local(name = "hand") InteractionHand hand, @Local(name = "poseStack") PoseStack matrices) {
 		if (AaronModConfigManager.get().itemModel.enableItemModelCustomization) {
 			AbstractHand config = switch (hand) {
@@ -51,9 +50,9 @@ public class ItemInHandRendererMixin {
 			if (!config.enabled) return;
 
 			if (config.xRotation != 0 || config.yRotation != 0 || config.zRotation != 0) {
-				matrices.mulPose(Axis.XP.rotationDegrees(config.xRotation));
-				matrices.mulPose(Axis.YP.rotationDegrees(config.yRotation));
-				matrices.mulPose(Axis.ZP.rotationDegrees(config.zRotation));
+				matrices.rotate(Axis.XP.rotationDegrees(config.xRotation));
+				matrices.rotate(Axis.YP.rotationDegrees(config.yRotation));
+				matrices.rotate(Axis.ZP.rotationDegrees(config.zRotation));
 			}
 
 			if (config.scale != 1f) {
@@ -64,10 +63,5 @@ public class ItemInHandRendererMixin {
 				matrices.translate((config.x / 100f) / config.scale, (config.y / 100f) / config.scale, (config.z / 100f) / config.scale);
 			}
 		}
-	}
-
-	@ModifyExpressionValue(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;getItemSwapScale(F)F"))
-	private float aaronMod$preventSwingAnimationBobbing(float original) {
-		return AaronModConfigManager.get().itemModel.enableItemModelCustomization ? 1f : original;
 	}
 }

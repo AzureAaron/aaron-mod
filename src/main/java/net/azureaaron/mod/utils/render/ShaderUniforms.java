@@ -1,15 +1,14 @@
 package net.azureaaron.mod.utils.render;
 
-import com.mojang.blaze3d.buffers.GpuBuffer;
+import com.mojang.renderpearl.api.buffers.GpuBuffer;
 
 import net.azureaaron.mod.utils.Scheduler;
-import net.minecraft.client.DeltaTracker;
 
 public class ShaderUniforms {
 	private static final ChromaSettingsUniform CHROMA_SETTINGS = new ChromaSettingsUniform();
 
-	public static void updateShaderUniforms(DeltaTracker tickCounter) {
-		float ticks = Scheduler.INSTANCE.getCurrentTick() + tickCounter.getGameTimeDeltaPartialTick(true);
+	public static void updateShaderUniforms(float partialTicks) {
+		float ticks = Scheduler.INSTANCE.getCurrentTick() + partialTicks;
 
 		CHROMA_SETTINGS.set(ticks);
 	}

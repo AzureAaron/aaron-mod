@@ -9,7 +9,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.blaze3d.platform.Window;
 
 import net.azureaaron.mod.features.SeparateInventoryGuiScale;
@@ -17,7 +16,6 @@ import net.azureaaron.mod.features.SeparateInventoryGuiScale.SavedScaleState;
 import net.azureaaron.mod.mixins.accessors.GuiRendererAccessor;
 import net.azureaaron.mod.utils.render.GuiHelper;
 import net.azureaaron.mod.utils.render.ShaderUniforms;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.render.GuiRenderer;
 import net.minecraft.client.renderer.GameRenderer;
@@ -35,9 +33,10 @@ public class GameRendererMixin {
 	@Final
 	private GameRenderState gameRenderState;
 
-	@Inject(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/GlobalSettingsUniform;update(IIDJLnet/minecraft/client/DeltaTracker;ILnet/minecraft/world/phys/Vec3;Z)V", shift = At.Shift.AFTER))
-	private void aaronMod$updateShaderUniforms(CallbackInfo ci, @Local(name = "deltaTracker") DeltaTracker deltaTracker) {
-		ShaderUniforms.updateShaderUniforms(deltaTracker);
+	@Inject(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/GlobalSettingsUniform;update(IIDJFILnet/minecraft/world/phys/Vec3;Z)V", shift = At.Shift.AFTER))
+	private void aaronMod$updateShaderUniforms(CallbackInfo ci) {
+		// TODO extract the non-partial ticks too
+		ShaderUniforms.updateShaderUniforms(this.gameRenderState.levelRenderState.worldPartialTicks);
 	}
 
 	@Inject(method = "render", at = @At(value = "CONSTANT", args = "stringValue=gui"))

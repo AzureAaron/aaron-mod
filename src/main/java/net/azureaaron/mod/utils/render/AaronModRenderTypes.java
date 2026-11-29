@@ -10,24 +10,24 @@ import net.minecraft.resources.Identifier;
 public class AaronModRenderTypes {
 	private static final Function<Identifier, RenderType> CHROMA_TEXT = Util.memoize(
 			texture -> RenderType.create(
-					"chroma_text", RenderSetup.builder(AaronModRenderPipelines.CHROMA_TEXT).withTexture("Sampler0", texture).useLightmap().createRenderSetup()
+					"chroma_text", RenderSetup.builder(AaronModRenderPipelines.CHROMA_TEXT).setOitPipelines(AaronModRenderPipelines.OIT_CHROMA_TEXT).withTexture("Sampler0", texture).useLightmap().createRenderSetup()
 					)
 			);
 	private static final Function<Identifier, RenderType> CHROMA_TEXT_GREYSCALE = Util.memoize(
 			texture -> RenderType.create(
-					"chroma_text_greyscale", RenderSetup.builder(AaronModRenderPipelines.CHROMA_TEXT_GREYSCALE).withTexture("Sampler0", texture).useLightmap().createRenderSetup()
+					"chroma_text_greyscale", RenderSetup.builder(AaronModRenderPipelines.CHROMA_TEXT_GREYSCALE).setOitPipelines(AaronModRenderPipelines.OIT_CHROMA_TEXT_GRAYSCALE).withTexture("Sampler0", texture).useLightmap().createRenderSetup()
 					)
 			);
 	private static final Function<Identifier, RenderType> CHROMA_TEXT_POLYGON_OFFSET = Util.memoize(
 			texture -> RenderType.create(
 					"chroma_text_polygon_offset",
-					RenderSetup.builder(AaronModRenderPipelines.CHROMA_TEXT_POLYGON_OFFSET).withTexture("Sampler0", texture).useLightmap().sortOnUpload().createRenderSetup()
+					RenderSetup.builder(AaronModRenderPipelines.CHROMA_TEXT_POLYGON_OFFSET).setOitPipelines(AaronModRenderPipelines.OIT_CHROMA_TEXT_POLYGON_OFFSET).withTexture("Sampler0", texture).useLightmap().sortOnUpload().createRenderSetup()
 					)
 			);
 	private static final Function<Identifier, RenderType> CHROMA_TEXT_GREYSCALE_POLYGON_OFFSET = Util.memoize(
 			texture -> RenderType.create(
 					"chroma_text_greyscale_polygon_offset",
-					RenderSetup.builder(AaronModRenderPipelines.CHROMA_TEXT_GREYSCALE_POLYGON_OFFSET).withTexture("Sampler0", texture).useLightmap().sortOnUpload().createRenderSetup()
+					RenderSetup.builder(AaronModRenderPipelines.CHROMA_TEXT_GREYSCALE_POLYGON_OFFSET).setOitPipelines(AaronModRenderPipelines.OIT_CHROMA_TEXT_GRAYSCALE_POLYGON_OFFSET).withTexture("Sampler0", texture).useLightmap().sortOnUpload().createRenderSetup()
 					)
 			);
 	private static final Function<Identifier, RenderType> CHROMA_TEXT_SEE_THROUGH = Util.memoize(

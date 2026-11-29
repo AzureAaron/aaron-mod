@@ -30,7 +30,7 @@ public class ClientLevelMixin {
 		}
 	}
 
-	@Inject(method = "addBreakingBlockEffect", at = @At("HEAD"), cancellable = true)
+	@Inject(method = "addBreakingParticles", at = @At("HEAD"), cancellable = true)
 	private void aaronMod$hideBlockBreakingParticle(CallbackInfo ci) {
 		if (!AaronModConfigManager.get().particles.states.getOrDefault(BuiltInRegistries.PARTICLE_TYPE.getKey(ParticleTypes.BLOCK_CRUMBLE), true)) {
 			ci.cancel();
@@ -44,7 +44,7 @@ public class ClientLevelMixin {
 		return (TerrainParticle) Particles.modifyParticle(original, BuiltInRegistries.PARTICLE_TYPE.getKey(ParticleTypes.BLOCK_CRUMBLE));
 	}
 
-	@ModifyExpressionValue(method = "addBreakingBlockEffect", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/particle/Particle;scale(F)Lnet/minecraft/client/particle/Particle;"))
+	@ModifyExpressionValue(method = "addBreakingParticles", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/particle/Particle;scale(F)Lnet/minecraft/client/particle/Particle;"))
 	private Particle aaronMod$modifyBlockBreakingParticle(Particle original) {
 		return Particles.modifyParticle(original, BuiltInRegistries.PARTICLE_TYPE.getKey(ParticleTypes.BLOCK_CRUMBLE));
 	}

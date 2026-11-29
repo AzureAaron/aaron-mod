@@ -1,5 +1,7 @@
 package net.azureaaron.mod.screens;
 
+import java.net.URI;
+
 import net.azureaaron.mod.Main;
 import net.azureaaron.mod.config.AaronModConfigManager;
 import net.minecraft.client.gui.Font;
@@ -48,10 +50,10 @@ public class ModScreen extends Screen {
 		GridLayout.RowHelper adder = gridWidget.createRowHelper(2);
 
 		adder.addChild(Button.builder(CONFIGURATION_TEXT, _ -> this.openConfig()).width(BUTTON_WIDTH).build(), 2);
-		adder.addChild(Button.builder(SOURCE_TEXT, ConfirmLinkScreen.confirmLink(this, "https://github.com/AzureAaron/aaron-mod")).width(HALF_BUTTON_WIDTH).build());
-		adder.addChild(Button.builder(REPORT_BUGS_TEXT, ConfirmLinkScreen.confirmLink(this, "https://github.com/AzureAaron/aaron-mod/issues")).width(HALF_BUTTON_WIDTH).build());
-		adder.addChild(Button.builder(MODRINTH_TEXT, ConfirmLinkScreen.confirmLink(this, "https://modrinth.com/mod/aaron-mod")).width(HALF_BUTTON_WIDTH).build());
-		adder.addChild(Button.builder(DISCORD_TEXT, ConfirmLinkScreen.confirmLink(this, "https://discord.gg/CQH9Je8qJ9")).width(HALF_BUTTON_WIDTH).build());
+		adder.addChild(Button.builder(SOURCE_TEXT, ConfirmLinkScreen.confirmLink(this, URI.create("https://github.com/AzureAaron/aaron-mod"))).width(HALF_BUTTON_WIDTH).build());
+		adder.addChild(Button.builder(REPORT_BUGS_TEXT, ConfirmLinkScreen.confirmLink(this, URI.create("https://github.com/AzureAaron/aaron-mod/issues"))).width(HALF_BUTTON_WIDTH).build());
+		adder.addChild(Button.builder(MODRINTH_TEXT, ConfirmLinkScreen.confirmLink(this, URI.create("https://modrinth.com/mod/aaron-mod"))).width(HALF_BUTTON_WIDTH).build());
+		adder.addChild(Button.builder(DISCORD_TEXT, ConfirmLinkScreen.confirmLink(this, URI.create("https://discord.gg/CQH9Je8qJ9"))).width(HALF_BUTTON_WIDTH).build());
 		adder.addChild(Button.builder(CommonComponents.GUI_DONE, _ -> this.onClose()).width(BUTTON_WIDTH).build(), 2);
 
 		this.layout.addToFooter(new StringWidget(THANKS, this.font));

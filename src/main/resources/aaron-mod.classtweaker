@@ -14,13 +14,13 @@ accessible	class	net/minecraft/client/renderer/item/properties/select/LocalTime$
 accessible	method	net/minecraft/network/chat/Style	<init>	(Lnet/minecraft/network/chat/TextColor;Ljava/lang/Integer;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Lnet/minecraft/network/chat/ClickEvent;Lnet/minecraft/network/chat/HoverEvent;Ljava/lang/String;Lnet/minecraft/network/chat/FontDescription;)V
 
 # Custom Vertex Formats
-accessible	field	com/mojang/blaze3d/vertex/DefaultVertexFormat	POSITION_FORMAT	Lcom/mojang/blaze3d/GpuFormat;
-accessible	field	com/mojang/blaze3d/vertex/DefaultVertexFormat	COLOR_FORMAT	Lcom/mojang/blaze3d/GpuFormat;
-accessible	field	com/mojang/blaze3d/vertex/DefaultVertexFormat	UV0_FORMAT	Lcom/mojang/blaze3d/GpuFormat;
-accessible	field	com/mojang/blaze3d/vertex/DefaultVertexFormat	UV1_FORMAT	Lcom/mojang/blaze3d/GpuFormat;
-accessible	field	com/mojang/blaze3d/vertex/DefaultVertexFormat	UV2_FORMAT	Lcom/mojang/blaze3d/GpuFormat;
-accessible	field	com/mojang/blaze3d/vertex/DefaultVertexFormat	NORMAL_FORMAT	Lcom/mojang/blaze3d/GpuFormat;
-accessible	field	com/mojang/blaze3d/vertex/DefaultVertexFormat	LINE_WIDTH_FORMAT	Lcom/mojang/blaze3d/GpuFormat;
+accessible	field	com/mojang/blaze3d/vertex/DefaultVertexFormat	POSITION_FORMAT	Lcom/mojang/renderpearl/api/GpuFormat;
+accessible	field	com/mojang/blaze3d/vertex/DefaultVertexFormat	COLOR_FORMAT	Lcom/mojang/renderpearl/api/GpuFormat;
+accessible	field	com/mojang/blaze3d/vertex/DefaultVertexFormat	UV0_FORMAT	Lcom/mojang/renderpearl/api/GpuFormat;
+accessible	field	com/mojang/blaze3d/vertex/DefaultVertexFormat	UV1_FORMAT	Lcom/mojang/renderpearl/api/GpuFormat;
+accessible	field	com/mojang/blaze3d/vertex/DefaultVertexFormat	UV2_FORMAT	Lcom/mojang/renderpearl/api/GpuFormat;
+accessible	field	com/mojang/blaze3d/vertex/DefaultVertexFormat	NORMAL_FORMAT	Lcom/mojang/renderpearl/api/GpuFormat;
+accessible	field	com/mojang/blaze3d/vertex/DefaultVertexFormat	LINE_WIDTH_FORMAT	Lcom/mojang/renderpearl/api/GpuFormat;
 
 # Interface Injections
 inject-interface	net/minecraft/world/item/ItemStack	net/azureaaron/mod/injected/AaronModItemMeta

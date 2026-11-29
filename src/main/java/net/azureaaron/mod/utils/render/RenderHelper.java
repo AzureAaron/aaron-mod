@@ -9,7 +9,6 @@ import net.azureaaron.mod.utils.render.primitive.FilledBoxInstancedFeatureRender
 import net.azureaaron.mod.utils.render.primitive.OutlinedBoxFeatureRenderer;
 import net.azureaaron.mod.utils.render.primitive.OutlinedBoxInstancedFeatureRenderer;
 import net.azureaaron.mod.utils.render.primitive.PrimitiveCollectorImpl;
-import net.azureaaron.mod.utils.render.primitive.TextFeatureRenderer;
 import net.fabricmc.fabric.api.client.rendering.v1.FeatureRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionContext;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionEvents;
@@ -30,7 +29,6 @@ public class RenderHelper {
 		FeatureRendererRegistry.register(FilledBoxFeatureRenderer.TYPE, FilledBoxFeatureRenderer::new);
 		FeatureRendererRegistry.register(OutlinedBoxInstancedFeatureRenderer.TYPE, OutlinedBoxInstancedFeatureRenderer::new);
 		FeatureRendererRegistry.register(OutlinedBoxFeatureRenderer.TYPE, OutlinedBoxFeatureRenderer::new);
-		FeatureRendererRegistry.register(TextFeatureRenderer.TYPE, TextFeatureRenderer::new);
 	}
 
 	public static void startExtraction(LevelExtractionContext context) {

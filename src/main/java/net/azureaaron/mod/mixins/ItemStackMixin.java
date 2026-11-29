@@ -13,6 +13,8 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
 import net.azureaaron.mod.Main;
@@ -36,7 +38,6 @@ import net.minecraft.network.chat.TextColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.component.ItemLore;
-import net.minecraft.world.item.component.TooltipProvider;
 
 @Mixin(ItemStack.class)
 public abstract class ItemStackMixin implements AaronModItemMeta, DataComponentHolder {
@@ -119,8 +120,8 @@ public abstract class ItemStackMixin implements AaronModItemMeta, DataComponentH
 		return text;
 	}
 
-	@ModifyVariable(method = "addToTooltip", at = @At("STORE"))
-	private TooltipProvider aaronMod$rainbowifyMaxSkyblockEnchantments(TooltipProvider itemComponent) {
+	@ModifyExpressionValue(method = "addToTooltip", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;get(Lnet/minecraft/core/component/DataComponentType;)Ljava/lang/Object;"))
+	private Object aaronMod$rainbowifyMaxSkyblockEnchantments(Object itemComponent) {
 		if (AaronModConfigManager.get().skyblock.enchantments.rainbowMaxEnchants && ((Functions.isOnHypixel() && Functions.isInSkyblock()) || getAlwaysDisplaySkyblockInfo()) && itemComponent instanceof ItemLore lore) {
 			//Find what enchantments to replace with what colour
 			CompoundTag appliedEnchantments = ItemUtils.getCustomData(this).getCompoundOrEmpty("enchantments");

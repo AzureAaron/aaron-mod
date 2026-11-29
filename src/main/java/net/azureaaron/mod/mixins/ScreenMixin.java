@@ -1,6 +1,5 @@
 package net.azureaaron.mod.mixins;
 
-import org.lwjgl.glfw.GLFW;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -38,7 +37,7 @@ public class ScreenMixin implements ScreenResizeMarker {
 
 		if ((instance instanceof LevelLoadingScreen || instance instanceof ServerReconfigScreen) && AaronModConfigManager.get().uiAndVisuals.world.hideWorldLoadingScreen) {
 			//Prevents the mouse from being movable while we cancel the rendering of the screen
-			InputConstants.grabOrReleaseMouse(this.minecraft.getWindow(), GLFW.GLFW_CURSOR_DISABLED, this.minecraft.mouseHandler.xpos(), this.minecraft.mouseHandler.ypos());
+			InputConstants.grabMouse(this.minecraft.getWindow(), this.minecraft.mouseHandler.xpos(), this.minecraft.mouseHandler.ypos());
 		}
 	}
 

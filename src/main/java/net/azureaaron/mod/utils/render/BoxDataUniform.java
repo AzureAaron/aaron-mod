@@ -3,7 +3,7 @@ package net.azureaaron.mod.utils.render;
 import java.lang.foreign.MemorySegment;
 import java.lang.foreign.ValueLayout;
 
-import com.mojang.blaze3d.GpuFormat;
+import com.mojang.renderpearl.api.GpuFormat;
 
 import net.azureaaron.mod.utils.render.state.FilledBoxRenderState;
 import net.minecraft.client.renderer.state.level.CameraRenderState;

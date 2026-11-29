@@ -93,9 +93,9 @@ loom {
 	decompilers {
 		vineflower {
 			options.put(
-					// Makes lambda names easy to find for Mixins
-					"mark-corresponding-synthetics", "1"
-					)
+			// Makes lambda names easy to find for Mixins
+			"mark-corresponding-synthetics", "1"
+			)
 		}
 	}
 }
@@ -155,8 +155,7 @@ spotless {
 
 	groovyGradle {
 		target 'src/**/*.gradle', '*.gradle', 'gradle/*.gradle'
-		greclipse().configProperties \
-				'groovy.formatter.multiline.indentation=2', // Default
+		greclipse().configProperties 'groovy.formatter.multiline.indentation=2', // Default
 				'groovy.formatter.line.maxlength=999',
 				'groovy.formatter.longListLength=999',
 				'groovy.formatter.remove.unnecessary.semicolons=true'
