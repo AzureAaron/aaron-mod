@@ -10,6 +10,7 @@ import net.azureaaron.mod.Main;
 import net.azureaaron.mod.config.AaronModConfig;
 import net.azureaaron.mod.config.ConfigUtils;
 import net.azureaaron.mod.config.configs.SkyblockConfig;
+import net.azureaaron.mod.skyblock.item.SkyblockEnchantments;
 import net.azureaaron.mod.utils.TextTransformer;
 import net.minecraft.network.chat.Component;
 
@@ -52,7 +53,10 @@ public class SkyblockCategory {
 								.description(Component.literal("Changes the text colour of maximum level enchantments in an item's lore to be a pretty rainbow gradient!\n\nCheck out of the 'Rainbow Mode' option for examples and to change the way the gradient looks."))
 								.binding(defaults.skyblock.enchantments.rainbowMaxEnchants,
 										() -> config.skyblock.enchantments.rainbowMaxEnchants,
-										newValue -> config.skyblock.enchantments.rainbowMaxEnchants = newValue)
+										newValue -> {
+											config.skyblock.enchantments.rainbowMaxEnchants = newValue;
+											if (newValue) SkyblockEnchantments.loadEnchantments(true);
+										})
 								.controller(ConfigUtils.createBooleanController())
 								.build())
 						.option(Option.<SkyblockConfig.RainbowMode>createBuilder()
